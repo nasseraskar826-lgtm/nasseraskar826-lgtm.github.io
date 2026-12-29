@@ -292,6 +292,36 @@ html[lang="ar"] .card__cat{letter-spacing:0}
 .ph figcaption{position:absolute;inset-inline-start:12px;bottom:12px;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;padding:.5em .85em;border-radius:999px;background:rgba(20,7,7,.5);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.14)}
 html[lang="ar"] .ph figcaption{letter-spacing:0}
 
+/* ---------- websites ---------- */
+.web{padding:clamp(60px,8vw,120px) 0}
+.web[hidden],.nav__links a[hidden],.menu a[hidden]{display:none}
+.web__grid{max-width:var(--maxw);margin:0 auto;padding-inline:var(--gutter);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(40px,5vw,72px) clamp(20px,3vw,40px)}
+.ws{display:flex;flex-direction:column;gap:22px;border-radius:22px}
+.ws__stage{display:block;position:relative;padding-bottom:5%}
+.ws__desk{width:100%;height:auto;aspect-ratio:8/5;object-fit:cover;object-position:top;border-radius:18px;background:var(--ink-3);box-shadow:0 0 0 1px var(--glass-border),0 30px 60px -30px rgba(0,0,0,.8)}
+/* always on the right, in Arabic too: the websites' headlines are on the left */
+.ws__phone{position:absolute;bottom:0;right:4%;width:20%;height:auto;border-radius:clamp(10px,1.3vw,18px);background:var(--ink-3);box-shadow:0 0 0 clamp(3px,.4vw,5px) #0b0404,0 0 0 clamp(4px,.5vw,6px) rgba(255,240,232,.22),0 24px 40px -14px rgba(0,0,0,.75)}
+.ws__info{display:flex;flex-direction:column;align-items:flex-start;padding-inline:4px}
+.ws__kind{font-size:.85rem;color:var(--muted)}
+.ws__name{font-family:var(--f-display);font-weight:400;font-size:var(--step-2);line-height:1.1;margin:4px 0 8px}
+.ws__text{color:var(--muted);max-width:32rem;text-wrap:pretty}
+.ws__open{display:inline-flex;gap:.5em;margin-top:14px;font-weight:600;border-bottom:1px solid var(--red);padding-bottom:3px}
+.ws__open .arrow{transition:transform .35s var(--ease)}
+.ws:hover .ws__open .arrow{transform:translateX(5px)}
+html[dir="rtl"] .ws:hover .ws__open .arrow{transform:scaleX(-1) translateX(5px)}
+.web__cta{display:flex;justify-content:center;margin-top:clamp(40px,5vw,72px);padding-inline:var(--gutter)}
+@media (min-width:861px){
+  /* an odd number of websites: the first one takes the full row, so no card is left alone */
+  .ws:first-child:nth-last-child(odd){grid-column:1/-1;flex-direction:row;align-items:center;gap:clamp(28px,4vw,64px)}
+  .ws:first-child:nth-last-child(odd) .ws__stage{flex:0 0 62%}
+  .ws:first-child:nth-last-child(odd) .ws__name{font-size:var(--step-3);line-height:1;margin:8px 0 18px}
+}
+@media (max-width:860px){
+  .web__grid{grid-template-columns:minmax(0,1fr);gap:44px}
+  .ws{gap:16px}
+  .ws__phone{width:22%}
+}
+
 /* ---------- services ---------- */
 .services{padding:clamp(60px,8vw,120px) 0}
 .services__grid{max-width:var(--maxw);margin:0 auto;padding-inline:var(--gutter);display:grid;grid-template-columns:repeat(3,1fr);gap:18px}

@@ -524,6 +524,22 @@
     $("#photosTrack").innerHTML = shuffled("strip", C.photos).slice(0, 12).map((ph, i) => `<figure class="ph ${(ph.w || 4) > (ph.h || 3) ? "ph--wide" : ""}"><img src="${ph.thumb || ph.src}" alt="${ph.client} – photography by Nasser Askar" ${i < 3 ? "" : 'loading="lazy"'} decoding="async"><figcaption>${ph.client}</figcaption></figure>`).join("");
   }
 
+  /* -------------------------------------------------------------- websites (site.json → websites.items) */
+  function renderWebsites() {
+    const list = (C.websites && C.websites.items) || [], sec = $("#websites");
+    sec.hidden = !list.length;
+    $$('a[href="#websites"]').forEach(a => a.hidden = !list.length);
+    $("#webGrid").innerHTML = list.map(w => {
+      const img = k => `media/websites/${w.slug}-${k}.webp?v=${w.shot.slice(0, 10)}`;
+      return `<a class="ws" href="${w.url}" target="_blank" rel="noopener"><span class="ws__stage"><img class="ws__desk" src="${img("desk")}" width="1280" height="800" alt="${w.name} website on a laptop, by Nasser Askar" loading="lazy" decoding="async"><img class="ws__phone" src="${img("phone")}" width="360" height="779" alt="" loading="lazy" decoding="async"></span><span class="ws__info"><span class="ws__kind">${L(w.kind)}</span><strong class="ws__name"><bdi>${w.name}</bdi></strong><span class="ws__text">${L(w.text)}</span><span class="ws__open">${t("web.open")} <span class="arrow">→</span></span></span></a>`;
+    }).join("");
+    $("#webCta").href = waUrl(t("web.wa"));
+    if (finePointer && hasGsap && !reduce) $$(".ws__stage").forEach(el => {   // same small, even bounce as the work cards
+      el.parentElement.addEventListener("mouseenter", () => gsap.to(el, { scale: 1.02, duration: .55, ease: "back.out(2.6)" }));
+      el.parentElement.addEventListener("mouseleave", () => gsap.to(el, { scale: 1, duration: .45, ease: "power2.out" }));
+    });
+  }
+
   /* -------------------------------------------------------------- services */
   function renderServices() {
     $("#servicesGrid").innerHTML = C.services.map((s, i) => `<article class="svc glass"><span class="svc__n">0${i + 1}</span><div class="svc__icon" aria-hidden="true">${s.icon}</div><div><h3>${L(s.title)}</h3><p>${L(s.text)}</p></div></article>`).join("");
@@ -857,7 +873,7 @@
 
   function renderAll() {
     applyI18n();
-    renderManifesto(); renderFilters(); renderGrid(); renderProcess(); renderServices(); renderStats();
+    renderManifesto(); renderFilters(); renderGrid(); renderProcess(); renderWebsites(); renderServices(); renderStats();
     renderBuilder(); renderBook(); renderFooter(); wireWa();
   }
 
@@ -946,6 +962,10 @@
       vp.style.overflowX = "auto"; vp.style.scrollSnapType = "x mandatory"; vp.style.scrollbarWidth = "none";
       $$(".ph").forEach(p => p.style.scrollSnapAlign = "center");
     });
+
+    // websites rise in
+    ScrollTrigger.batch(".ws", { start: "top 90%", once: true,
+      onEnter: els => gsap.from(els, { y: 60, opacity: 0, duration: 1, ease: "expo.out", stagger: .08 }) });
 
     // services stagger
     ScrollTrigger.batch(".svc", { start: "top 90%", once: true,
